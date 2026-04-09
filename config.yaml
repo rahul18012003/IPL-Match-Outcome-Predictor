@@ -1,0 +1,35 @@
+paths:
+  raw_matches: "data/raw/matches.csv"
+  raw_deliveries: "data/raw/deliveries.csv"
+  processed: "data/processed/"
+  models: "models/"
+  figures: "outputs/figures/"
+
+elo:
+  initial_rating: 1500
+  k_factor: 32
+  home_advantage: 50          # ELO points added for home team
+
+features:
+  rolling_windows: [5, 10]    # Match windows for rolling stats
+  min_matches_for_elo: 3      # Min matches before ELO is trusted
+  top_batters: 3              # Avg form of top N batters
+  top_bowlers: 3              # Avg form of top N bowlers
+
+model:
+  n_estimators: 500
+  max_depth: 6
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  eval_metric: "logloss"
+  early_stopping_rounds: 50
+  random_state: 42
+
+training:
+  test_seasons: [2023, 2024, 2025]   # Hold-out test seasons
+  cv_folds: 5
+  optuna_trials: 50                  # Hyperparameter search trials
+
+prediction:
+  confidence_threshold: 0.60        # Below this → "Uncertain" label
